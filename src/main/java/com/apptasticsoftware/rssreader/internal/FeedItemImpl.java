@@ -20,6 +20,9 @@ import com.apptasticsoftware.rssreader.module.psc.internal.PscItemDataImpl;
 import com.apptasticsoftware.rssreader.module.slash.SlashItemData;
 import com.apptasticsoftware.rssreader.module.slash.internal.SlashItemDataImpl;
 import com.apptasticsoftware.rssreader.module.slash.internal.SlashItemDataProvider;
+import com.apptasticsoftware.rssreader.module.spotify.SpotifyItemData;
+import com.apptasticsoftware.rssreader.module.spotify.internal.SpotifyItemDataImpl;
+import com.apptasticsoftware.rssreader.module.spotify.internal.SpotifyItemDataProvider;
 import com.apptasticsoftware.rssreader.module.wfw.WfwItemData;
 import com.apptasticsoftware.rssreader.module.wfw.internal.WfwItemDataImpl;
 import com.apptasticsoftware.rssreader.module.youtube.YoutubeItemData;
@@ -36,7 +39,7 @@ import com.apptasticsoftware.rssreader.module.psc.internal.PscItemDataProvider;
 import com.apptasticsoftware.rssreader.module.wfw.internal.WfwItemDataProvider;
 import com.apptasticsoftware.rssreader.module.youtube.internal.YoutubeItemDataProvider;
 
-public class FeedItemImpl extends ItemImpl implements FeedItem, AtomItemDataProvider, DcItemDataProvider, GeoRssItemDataProvider, ItunesItemDataProvider, MediaRssItemDataProvider, PodcastItemDataProvider, PscItemDataProvider, SlashItemDataProvider, WfwItemDataProvider, YoutubeItemDataProvider {
+public class FeedItemImpl extends ItemImpl implements FeedItem, AtomItemDataProvider, DcItemDataProvider, GeoRssItemDataProvider, ItunesItemDataProvider, MediaRssItemDataProvider, PodcastItemDataProvider, PscItemDataProvider, SlashItemDataProvider, SpotifyItemDataProvider, WfwItemDataProvider, YoutubeItemDataProvider {
     private AtomItemData atomItemData;
     private DcItemData dcItemData;
     private GeoRssItemData geoRssItemData;
@@ -45,6 +48,7 @@ public class FeedItemImpl extends ItemImpl implements FeedItem, AtomItemDataProv
     private PodcastItemData podcastItemData;
     private PscItemData pscItemData;
     private SlashItemData slashItemData;
+    private SpotifyItemData spotifyItemData;
     private WfwItemData wfwItemData;
     private YoutubeItemData youtubeItemData;
 
@@ -171,6 +175,19 @@ public class FeedItemImpl extends ItemImpl implements FeedItem, AtomItemDataProv
     }
 
     @Override
+    public boolean hasSpotifyItem() {
+        return spotifyItemData != null;
+    }
+
+    @Override
+    public SpotifyItemData spotifyItemData() {
+        if (spotifyItemData == null) {
+            spotifyItemData = new SpotifyItemDataImpl();
+        }
+        return spotifyItemData;
+    }
+
+    @Override
     public boolean hasWfwItem() {
         return wfwItemData != null;
     }
@@ -201,11 +218,11 @@ public class FeedItemImpl extends ItemImpl implements FeedItem, AtomItemDataProv
         if (!(o instanceof FeedItemImpl)) return false;
         if (!super.equals(o)) return false;
         FeedItemImpl feedItem = (FeedItemImpl) o;
-        return Objects.equals(itunesItemData(), feedItem.itunesItemData()) && Objects.equals(mediaRssItemData(), feedItem.mediaRssItemData()) && Objects.equals(podcastItemData(), feedItem.podcastItemData()) && Objects.equals(pscItemData(), feedItem.pscItemData()) && Objects.equals(youtubeItemData(), feedItem.youtubeItemData());
+        return Objects.equals(itunesItemData(), feedItem.itunesItemData()) && Objects.equals(mediaRssItemData(), feedItem.mediaRssItemData()) && Objects.equals(podcastItemData(), feedItem.podcastItemData()) && Objects.equals(pscItemData(), feedItem.pscItemData()) && Objects.equals(spotifyItemData(), feedItem.spotifyItemData()) && Objects.equals(youtubeItemData(), feedItem.youtubeItemData());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), itunesItemData(), mediaRssItemData(), podcastItemData(), pscItemData(), youtubeItemData());
+        return Objects.hash(super.hashCode(), itunesItemData(), mediaRssItemData(), podcastItemData(), pscItemData(), spotifyItemData(), youtubeItemData());
     }
 }

@@ -72,6 +72,12 @@ public interface FeedItem extends Item, AtomItem, DcItem, GeoRssItem, ItunesItem
     boolean hasSlashItem();
 
     /**
+     * Returns {@code true} if this item contains Spotify namespace data.
+     * Always check this before accessing any Spotify-specific fields.
+     */
+    boolean hasSpotifyItem();
+
+    /**
      * Returns {@code true} if this item contains WFW (Well-Formed Web) namespace data.
      * Always check this before accessing any WFW-specific fields.
      */
